@@ -25,7 +25,7 @@ ACCEPTANCE.md 전 항목 PASS. 독립 diff 리뷰 차단 이슈 없음.
 실기 스크린리더/CLS/운영 데이터·광고·OVH 반영은 미검증. 기존 img 린트 경고 1건, AdSense 관련 console warning 유지.
 
 ## 9. Risks or Follow-up
-식물 상세·블로그 상세 V2가 다음 개발 단계. 이번 세션 GitHub push/배포 없음. 운영 후속 항목은 STATUS.md 참조.
+식물 상세·블로그 상세 V2가 다음 개발 단계. 10-23 재개 세션에서 GitHub push 및 CI/marketing-audit 성공. OVH 최신 UI 반영은 미확인이며 서버 직접 변경 없음. 상세는 EVIDENCE의 재개 항목 참조. 운영 후속 항목은 STATUS.md 참조.
 
 ## 10. How to Run
 일반 개발: pnpm.cmd dev -p 3001. 로컬 QA는 TURSO_DATABASE_URL=file:.goal-harness/qa-diagnose.db 및 빈 TURSO_AUTH_TOKEN을 해당 프로세스에 설정해 build/start하고 playwright-cli run-code --filename=.goal-harness/browser-flow.txt 또는 browser-states.txt 실행. axe 경로는 browser-accessibility.txt의 로컬 캐시 위치를 사용하며 다른 환경에서는 실제 axe-core 경로로 바꾼다. QA DB는 현재 PC에만 있는 Git 제외 파일이다.

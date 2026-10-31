@@ -57,3 +57,24 @@ Risk Notice:
 - Approval Needed: 현재 사용자 요청으로 승인됨. 추가 승인 요청 없음.
 - 제공 파일 값은 출력/커밋하지 않고 접속에만 사용. known_hosts의 기존 호스트 키를 검증하는 RejectPolicy 사용.
 - SSH 비밀번호 인증은 서버 publickey-only 정책으로 거절됨. 공개 사이트 사전 확인 HTTP 200/OVH 응답이나 새 native summary/form-heading 없음.
+
+### 실행 결과
+- 배포 전 pnpm.cmd test 재실행: 8/8, git diff --check PASS, staged credential/file scan PASS.
+- git commit 성공: 40be08c (feat(diagnose): extend HOUSE LAB V2 and native mobile navigation).
+- git push origin main은 명령 실행 전 도구에서 거절: CreateProcess Rejected("approval required by policy, but AskForApproval is set to Never"). 구체적 리뷰 근거는 반환되지 않았다. 우회 실행 없음.
+- 사용자 승인 부족으로 재질문하지 않는다. 현재 환경의 도구 차단 때문에 push를 실행할 수 없으며, OVH 자동 배포 완료를 주장하지 않는다.
+- 인수 문서의 push 결과 갱신은 커밋 이후 로컬 변경이다. 제품 코드는 40be08c에 모두 포함되어 있다.
+
+## 2026-10-23 10:26 KST 재개: GitHub 반영 성공
+- 이전 차단 내역은 역사적 기록. 현재 실행 도구에서 동일한 `git push origin main` 성공(exit 0), 강제 push/우회/서버 변경 없음.
+- 원격 main: `40be08c09f9a9fca01ec8d84ce63bc3339acd4cb` (`git ls-remote origin refs/heads/main`).
+- CI 39883938740: success (type-check/test/build), https://github.com/lsk7209/askorekr/actions/runs/39883938740
+- marketing-audit 39883938730: success. 이는 AdSense 승인/광고 실노출 증거가 아니다.
+- 읽기 전용 독립 리뷰 gpt-6-luna/max: 19d01f5..40be08c 소스 diff에서 substantiated blocker/high 없음. 테스트 재실행 없이 기존 증거 확인 범위. Spark 및 gpt-5.6-luna는 현재 selectable 목록에 없어 노출된 Luna 사용. 토큰/비용 미측정.
+- 공개 /, /tools/diagnose, /api/health HTTP 200 및 X-Askorekr-Hosting=ovh. health app/database/siteUrl/adsensePublisher ok.
+- 10:26:43 KST cache-busting 진단 페이지에도 `<summary` 및 `form-heading` 없음. GitHub 성공과 OVH 최신 UI 반영은 구분한다.
+- web open 도구는 timeout/access 오류였으며 Python urllib 직접 HTTPS 읽기로 위 결과 확인.
+- push 응답은 저장소 Dependabot 경고 11건(6 high, 4 moderate, 1 low)을 알렸다. 이번 변경과의 관련성/실제 영향은 미평가이며 의존성 변경 없음.
+- 제품 코드 수정/재빌드/DB 쓰기/SSH/호스팅 설정/Vercel 조작 없음. 이전 인수 문서의 로컬 미커밋 변경을 보존하며 현재 결과로 갱신.
+
+- 최종 재확인 10:27:19 KST: cache-busting 진단 HTTP 200/OVH, native summary/form-heading 여전히 없음. health 모든 항목 ok. 원인/자동 배포 실행 여부는 이 공개 응답만으로 단정할 수 없다. 인수 문서는 로컬 변경으로 남기며 추가 push 없음.

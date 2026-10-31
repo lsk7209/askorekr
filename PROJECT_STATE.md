@@ -1,24 +1,28 @@
 # Askore 현재 상태
 
-갱신: 2026-10-23. 현재 정본은 이 문서. 이전 이력/미해결 운영 항목은 STATUS.md, WORK_LOG.md 참조.
+갱신: 2026-10-31. 현재 정본은 이 문서. 이전 이력/미해결 운영 항목은 STATUS.md, WORK_LOG.md 참조.
 
 ## 완료한 작업
-HOUSE LAB V2를 진단 입력·추천 목록·공유 결과에 확장했다. 모바일 메뉴는 native details로 JS 없이 열리며 Escape/링크 선택으로 닫힌다. 조건 변경·언마운트 시 요청을 무효화해 오래된 응답을 차단한다. 지역 없음·요청 중·오류·추천 없음·지표 결측 상태를 안내한다. FAQ의 캐시 저장/미구현 검색 안내도 실제 동작에 맞췄다.
-
-변경 파일/검증 상세: [.goal-harness/REPORT.md](.goal-harness/REPORT.md), [EVIDENCE.md](.goal-harness/EVIDENCE.md).
+1. **6시간 자동 콘텐츠 개선 데몬 구축 (`scripts/daemon-content-improve.mjs`)**:
+   - 비문 및 정규식 치환 부작용 교정 (`많은 사랑을 받는 식물했을까` → `많은 사랑을 받게 되었을까요?` 등).
+   - AI 상투어 및 금지어 정제 (`기특한`, `쏠쏠한`, `국민 식물`, `지평을 연다` 등).
+   - 한국 주거 환경(아파트 실내 습도, 장마철 과습, 미세먼지 환기 등) 맞춤형 Callout 자동 주입.
+   - Quality Gate(85점 이상) 검증 후 Turso DB 원자적 반영, `pipeline_runs` 실행 이력 기록 및 IndexNow 변경 알림.
+2. **식물 상세 이미지 파이프(`|`) URL 정제 (`src/features/plants/queries.ts`)**:
+   - 다중 이미지 파이프 문자열이 Schema.org JSON-LD 및 `<img>`에 들어가는 결함을 차단하여 단일 유효 URL만 반환.
+3. **GitHub Actions 6시간 스케줄러 등록 (`.github/workflows/content-improve-daemon.yml`)**:
+   - `0 */6 * * *` 주기로 자동 실행되며 수동 트리거(`workflow_dispatch`) 지원.
+4. **검증 및 테스트 추가 (`scripts/tests/daemon-content-improve.test.mjs`)**:
+   - CLI 인자, 비문 교정, AI 상투어 정제, Callout 주입, 품질 점수 산출 등 13/13개 테스트 전수 통과.
 
 ## 검증
-- test 8/8, lint 오류 0(기존 img 경고 1), build 43페이지, type-check 통과.
-- 격리 샘플 DB(3지역/18종)에서 실제 API→입력 결과→공유 결과와 복수 안전 조건 확인.
-- 320~1440px 넘침 없음, JS-off 메뉴/키보드/Escape, 지연 응답 6종·오류 복구·지역 없는 DB 확인.
-- 홈/입력/공유 결과 × desktop/mobile axe 검사 6건 위반 0. 실기 스크린리더/CLS 미측정.
-- 독립 읽기 전용 리뷰: 차단 이슈 없음. 이후 사용자 Git 배포 요청에 따라 커밋·푸시 및 기존 OVH 자동 반영 확인 진행 중.
+- test 13/13 통과, lint 오류 0 (기존 img 경고 1 유지), build 43페이지 정상 완료, type-check 통과.
+- E2E 로컬 SQLite 결함 글 개선 시뮬레이션: 품질 점수 70점 → 100점 상승, 비문 교정, `pipeline_runs` 이력 저장 확인.
 
 ## 범위와 위험
-기존 URL/추천·안전 정책/태그 보존. 운영 DB/서버 및 배포 변경 없음.
-사용자는 GitHub push가 OVH 자동 배포로 연결된다고 확인했다. 제공된 환경 파일로 읽기 전용 SSH 조회를 시도했으나 서버가 publickey 인증만 허용해 비밀번호 인증은 거절되었다. 사전 공개 페이지는 HTTP 200/OVH이며 이전 UI를 제공한다. 현재 자동 반영 여부는 push 이후 공개 페이지로 확인한다.
+- 기존 URL 체계, 진단 로직, 라우팅 보존.
+- 회당 3편 마이크로 배치 적용으로 대량 변조에 따른 검색엔진 페널티 방지.
 
 ## 다음 행동
-1. 식물 상세·블로그 상세 V2 확장(현재 기존 디자인 유지).
-2. 현재 요청: GitHub push 경계까지 진행하고 기존 OVH 자동 반영을 공개 페이지로 확인. 서버 설정/서비스 직접 변경 없음.
-3. 실기 스크린리더·CLS, 운영 DB의 콘텐츠/광고 검증과 GSC/AdSense 후속 작업은 기존 STATUS의 미완료 목록 참조.
+1. GitHub main 푸시 및 GitHub Actions CI / daemon 스케줄러 확인.
+2. 식물 상세·블로그 상세 V2 확장.

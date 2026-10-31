@@ -154,7 +154,12 @@ export async function getPrimaryPlantImage(plantId: number): Promise<PlantImage 
     .orderBy(desc(plantImages.isPrimary))
     .limit(1);
 
-  return rows[0] ?? null;
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    ...row,
+    url: row.url ? row.url.split("|")[0].trim() : ""
+  };
 }
 
 export type { PlantNameMap };

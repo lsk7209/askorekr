@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "daemon:content-improve": "node scripts/daemon-content-improve.mjs",
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",

@@ -1,0 +1,50 @@
+name: content-improve-daemon
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '개선할 최대 글 수'
+        required: false
+        default: '3'
+      dry_run:
+        description: 'Dry-run 여부 (true/false)'
+        required: false
+        default: 'false'
+  schedule:
+    - cron: '0 */6 * * *'
+
+jobs:
+  improve-content:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.33.0 --activate
+          pnpm install --frozen-lockfile
+
+      - name: Run Content Improvement Daemon
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '3' }}"
+          DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
+          ARGS="--limit=$LIMIT"
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          node scripts/daemon-content-improve.mjs $ARGS
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INTERNAL_API_TOKEN: ${{ secrets.INTERNAL_API_TOKEN }}

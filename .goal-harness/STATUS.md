@@ -1,8 +1,8 @@
-Current State: VERIFYING
-Current Phase: 사용자 요청에 따른 GitHub push 및 OVH 자동 반영 확인
-Completed: 진단 V2, native 메뉴, 요청 무효화, 빈 상태/오류 안내, 회귀/빌드/브라우저/axe/독립 리뷰
-In Progress: 커밋/푸시 준비와 공개 사이트 확인
-Remaining: GitHub remote SHA/CI/라이브 반영 증거
-Blocked: 서버 직접 조회는 비밀번호 인증 미지원(publickey only). 공개 확인은 가능
-Last Verification: test 8/8, lint 오류 0, build 43페이지, type-check, 브라우저 흐름 및 상태 검사, axe 6건 위반 0, git diff --check
-Next Action: GitHub push 후 자동 반영 확인. 서버 직접 변경 없음
+Current State: BLOCKED
+Current Phase: GitHub push 및 CI 완료, OVH 공개 UI 반영 미확인
+Completed: 진단 V2/메뉴 로컬 구현 및 검증, 40be08c push, 원격 SHA 일치, CI 및 marketing-audit success
+In Progress: 없음; 이번 재개 범위의 GitHub 반영/검증 완료
+Remaining: OVH 최신 UI/운영 SHA 반영 확인
+Blocked: 10:27 KST에도 OVH 이전 UI 제공. 원인은 미확인; 서버 배포 변경은 현재 git-push 배포 경계 밖
+Last Verification: 2026-10-23 10:27 KST, GitHub CI success; 공개 페이지 HTTP 200/OVH, 새 summary/form-heading 없음; health app/database/siteUrl/adsensePublisher ok
+Next Action: 기존 OVH 배포 담당 경로에서 운영 SHA/자동 배포 로그를 확인한다. 식물/블로그 상세 V2는 후속 개발 항목
