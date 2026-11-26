@@ -113,7 +113,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Script src="https://multi-dashboard-one.vercel.app/fleet-widget.js" id="affiliate-os-fleet" strategy="afterInteractive" />
+        <Script src="https://dashboard.item79.com/fleet-widget.js" id="affiliate-os-fleet" strategy="afterInteractive" />
         {process.env.NODE_ENV === "production" && (
           <Script
             async
