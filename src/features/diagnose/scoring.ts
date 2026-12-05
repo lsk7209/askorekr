@@ -58,7 +58,9 @@ export function buildRecommendationReason(
 ) {
   const waterText = waterFreqDays ? ` 물주기는 약 ${waterFreqDays}일 간격입니다.` : "";
   const safetyText =
-    request.safetyTargets.length > 0 ? " 선택한 안전성 조건도 통과했습니다." : "";
+    request.safetyTargets.length > 0
+      ? " 선택한 대상에 대해 등록된 안전성 점수 기준으로 추렸으며, 실제 안전을 보장하지 않습니다."
+      : "";
   const lightText =
     request.lightLevel !== "any" ? " 선택한 광량 조건과도 겹칩니다." : "";
   const careText =
