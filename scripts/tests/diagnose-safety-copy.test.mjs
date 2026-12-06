@@ -40,6 +40,7 @@ test("copy change does not alter the existing safety filter threshold", () => {
 
 test("the published diagnosis guide explains missing scores and limits", () => {
   const page = readFileSync(new URL("../../src/app/tools/diagnose/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /‘고급 조건’에서/);
   assert.match(page, /선택한 모든 대상의 등록 점수가 기준을 충족한 후보만 표시/);
   assert.match(page, /대상의 점수가 없는 후보는 제외/);
   assert.match(page, /결과에 나와도 실제 안전을\s+보장하지 않습니다/);
