@@ -37,3 +37,12 @@ test("copy change does not alter the existing safety filter threshold", () => {
   assert.equal(passesSafetyFilter({ petSafetyScoreDog: 79 }, ["dog"]), false);
   assert.equal(passesSafetyFilter({ petSafetyScoreDog: null }, ["dog"]), false);
 });
+
+test("the published diagnosis guide explains missing scores and limits", () => {
+  const page = readFileSync(new URL("../../src/app/tools/diagnose/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /선택한 모든 대상의 등록 점수가 기준을 충족한 후보만 표시/);
+  assert.match(page, /대상의 점수가 없는 후보는 제외/);
+  assert.match(page, /결과에 나와도 실제 안전을\s+보장하지 않습니다/);
+  assert.match(page, /정확한 이름\(가능하면 학명\)/);
+  assert.doesNotMatch(page, /독성 기록이 낮은 식물/);
+});
